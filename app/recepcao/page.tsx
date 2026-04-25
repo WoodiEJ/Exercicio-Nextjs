@@ -41,8 +41,8 @@ export default function Recepcao() {
             <Toaster position="top-right" />
 
             <div>
-                <h2>Recepção</h2>
-                <p>Busque e confirme a presença dos convidados</p>
+                <h2 className="text-white font-bold">Recepção</h2>
+                <p className="text-zinc-400 mt-1">Busque e confirme a presença dos convidados</p>
             </div>
 
             <div>
@@ -51,7 +51,7 @@ export default function Recepcao() {
                     placeholder="Buscar por nome ou CPF"
                     value={busca}
                     onChange={e => setBusca(e.target.value)}
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-3 text-white text-sm"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-3 text-white text-sm text-white"
                 />
             </div>
 
@@ -65,15 +65,15 @@ export default function Recepcao() {
                             className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex items-center justify-between"
                         >
                             <div>
-                                <p>{guest.nome} {guest.sobrenome}</p>
-                                <p>Mesa {guest.mesa} -- {guest.cpf}</p>
+                                <p className="text-white">{guest.nome} {guest.sobrenome}</p>
+                                <p className="text-white">Mesa {guest.mesa} -- {guest.cpf}</p>
                                 
-                                <span>{guest.status}</span>
+                                <span className="text-white">{guest.status}</span>
                             </div>
 
                             <button
                                 onClick={() => confirmarPresença(guest)}
-                                className="bg-blue-600/20 flex items-center gap-3 rounded-lg text-sm py-2"
+                                className="bg-blue-600 flex items-center gap-3 rounded-lg text-sm py-2"
                             >
                                 <CheckCircle size={16} />
                                 Confirmar

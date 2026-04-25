@@ -52,16 +52,17 @@ export default function Convidado() {
                                 <td className="px-4 py-3 text-white">
                                     {guests.nome} {guests.sobrenome}
                                 </td>
-                                <td className="px-4 py-4">{guests.cpf}</td>
-                                <td className="px-4 py-4">Mesa {guests.mesa}</td>
-                                <td className="px-4 py-4">
-                                    <span>
+                                <td className="px-4 py-4 text-white">{guests.cpf}</td>
+                                <td className="px-4 py-4 text-white">Mesa {guests.mesa}</td>
+                                <td className="px-4 py-4 text-white">
+                                    <span className="text-white">
                                         {guests.status}
                                     </span>
                                 </td>
                                 <td className="px-4 py-4">
                                     <button
                                         onClick={() => router.push(`/convidados/${guests.id}`)}
+                                        className="text-white"
                                     >
                                         <Eye size={16} />
                                     </button>
