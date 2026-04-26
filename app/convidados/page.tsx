@@ -1,14 +1,73 @@
 'use client'
 
+import { DataTable } from "@/components/DataTable";
 import { Guest, guests } from "@/db/data";
-import { Eye } from "lucide-react";
+import { ColumnDef } from "@tanstack/react-table";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button";
+import { Eye } from "lucide-react";
+
+
+export const Colunas = (router: ReturnType<typeof useRouter>): ColumnDef<Guest>[] => [
+    {
+        accessorKey: "nome",
+        header: "Nome",
+        cell: ({ row }) => (
+            <span className="font-semibold">{row.getValue("nome")}</span>
+        )
+    },
+    {
+        accessorKey: "sobrenome",
+        header: "Sobrenome",
+    },
+    {
+        accessorKey: "mesa",
+        header: "Mesa",
+        cell: ({ row }) => (
+            <Badge variant="outline">Mesa {row.getValue("mesa")}</Badge>
+        )
+    },
+    {
+        accessorKey: "telefone",
+        header: "Telefone",
+        cell: ({ row }) => (
+            <span>{row.getValue("telefone")}</span>
+        )
+    },
+    {
+        accessorKey: "status",
+        header: "Status",
+        cell: ({ row }) => {
+            const status = row.getValue("status") as string
+            return (
+                <Badge>
+                    {status}
+                </Badge>
+            )
+        }
+    },
+    {
+        id: "acoes",
+        header: "Ações",
+        cell: ({row}) => {
+            const convidado = row.original
+            return (
+                <Button variant="ghost" size="sm" onClick={() => router.push(`/convidados/${convidado.id}`)}>
+                    <Eye size={16} /> 
+                    Ver
+                </Button>
+            )
+        }
+    }
+]
+
 export default function Convidado() {
+    const router = useRouter()
     const [lista, setLista] = useState<Guest[]>([])
     const [loading, setLoading] = useState(true)
-    const router = useRouter()
 
     useEffect(() => {
         setTimeout(() => {
@@ -20,7 +79,7 @@ export default function Convidado() {
     if (loading) {
         return (
             <div className="flex items-center justify-center h-64">
-                <p className="text-zinc-400 animate-pulse">Carregando Convidados...</p>
+                <p className="text-zinc-900 animate-pulse">Carregando Convidados...</p>
             </div>
         )
     }
@@ -28,50 +87,10 @@ export default function Convidado() {
     return (
         <div className="flex flex-col gap-6">
             <div>
-                <h2 className="text-2xl font-bold text-white">Lista de convidados</h2>
-                <p className="text-zinc-400 mt-1">{lista.length} convidados cadastrados</p>
+                <h2 className="text-2xl font-bold">Convidados</h2>
+                <p className="text-muted-foreground mt-1">Lista de todos os convidados</p>
             </div>
-
-            <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
-                <table className="w-full text-sm">
-                    <thead>
-                        <tr className="border-b border border-zinc-800 text-zinc-400 text-left">
-                            <th className="px-4 py-3">Nome</th>
-                            <th className="px-4 py-3">CPF</th>
-                            <th className="px-4 py-3">Mesa</th>
-                            <th className="px-4 py-3">Status</th>
-                            <th className="px-4 py-3">Ver</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {lista.map((guests) => (
-                            <tr
-                                key={guests.id}
-                                className="border-b border-zinc-800 hover:bg-zinc-800/50 transition-colors"
-                            >
-                                <td className="px-4 py-3 text-white">
-                                    {guests.nome} {guests.sobrenome}
-                                </td>
-                                <td className="px-4 py-4 text-white">{guests.cpf}</td>
-                                <td className="px-4 py-4 text-white">Mesa {guests.mesa}</td>
-                                <td className="px-4 py-4 text-white">
-                                    <span className="text-white">
-                                        {guests.status}
-                                    </span>
-                                </td>
-                                <td className="px-4 py-4">
-                                    <button
-                                        onClick={() => router.push(`/convidados/${guests.id}`)}
-                                        className="text-white"
-                                    >
-                                        <Eye size={16} />
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+            <DataTable colunas={Colunas(router)} data={lista} />
         </div>
     )
 }

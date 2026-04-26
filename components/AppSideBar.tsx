@@ -1,5 +1,8 @@
-import { ClipboardCheck, ClipboardCheckIcon, LayoutDashboard, Users } from "lucide-react";
-import { SidebarHeader, Sidebar, SidebarContent, SidebarGroup, SidebarFooter, SidebarMenuButton, SidebarMenu } from "./ui/sidebar";
+'use client'
+
+import { ClipboardCheck, LayoutDashboard, Users } from "lucide-react";
+import { SidebarHeader, Sidebar, SidebarContent, SidebarGroup, SidebarFooter, SidebarMenuButton, SidebarMenu, SidebarMenuItem } from "./ui/sidebar";
+import { useRouter } from "next/navigation";
 
 export default function AppSideBar() {
     const navItems = [
@@ -8,30 +11,30 @@ export default function AppSideBar() {
         { href: '/recepcao', label: 'Recepção', icon: ClipboardCheck },
     ];
 
+    const router = useRouter()
+
     return (
-        <Sidebar className="border border-zinc-500">
+        <Sidebar>
+            <SidebarHeader className="p-4 border-b border-border">
+                <h1 className="font-bold text-lg">Wedding Pass</h1>
+                <p className="text-sm text-muted-foreground">Painel do evento</p>
+            </SidebarHeader>
+
             <SidebarContent>
-                <SidebarHeader>
-                    <SidebarGroup>
-                        <h1 className="font-bold">Weeding Pass</h1>
-                        <p>Painel do evento</p>
-                    </SidebarGroup>
-                </SidebarHeader>
-                <SidebarMenu>
-                    <SidebarMenuButton>
-                        <LayoutDashboard size={16} />
-                        Dashboard
-                    </SidebarMenuButton>
-                    <SidebarMenuButton>
-                        <Users size={16} />
-                        Recepção
-                    </SidebarMenuButton>
-                    <SidebarMenuButton>
-                        <ClipboardCheck size={16} />
-                        Convidados
-                    </SidebarMenuButton>
-                </SidebarMenu>
+                <SidebarGroup>
+                    <SidebarMenu>
+                        {navItems.map((item) => (
+                            <SidebarMenuItem key={item.href}>
+                                <SidebarMenuButton onClick={() => router.push(item.href)}>
+                                    <item.icon size={16} />
+                                    {item.label}
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        ))}
+                    </SidebarMenu>
+                </SidebarGroup>
             </SidebarContent>
+            <SidebarFooter />
         </Sidebar>
     )
 }

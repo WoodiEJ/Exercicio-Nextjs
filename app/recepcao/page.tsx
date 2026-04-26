@@ -1,7 +1,9 @@
 'use client'
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Guest, guests } from "@/db/data";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Hash, RockingChair } from "lucide-react";
 import { useState } from "react"
 import toast, { Toaster } from "react-hot-toast";
 import Swal from "sweetalert2";
@@ -16,14 +18,18 @@ export default function Recepcao() {
         const confirmacao = await Swal.fire({
             title: 'Confirmar Presença?',
             text: `${guests.nome} ${guests.sobrenome} / ${guests.cpf} -- ${guests.mesa}`,
-            icon: 'question',
+            icon: 'warning',
             showCancelButton: true,
             confirmButtonText: 'Confirmar',
             cancelButtonText: 'Cancelar',
-            background: '#18181b',
-            color: '#fff',
-            confirmButtonColor: '#1B98E0'
+            background: '#fff',
+            color: '#000000',
+            confirmButtonColor: '#000000'
         });
+
+        if (confirmacao.isConfirmed) {
+
+        }
 
         if (confirmacao.isConfirmed) {
             toast.success(`Presença de ${guests.nome} confirmada!`, {
@@ -41,17 +47,17 @@ export default function Recepcao() {
             <Toaster position="top-right" />
 
             <div>
-                <h2 className="text-white font-bold">Recepção</h2>
-                <p className="text-zinc-400 mt-1">Busque e confirme a presença dos convidados</p>
+                <h2 className="text-black">Recepção</h2>
+                <p className="text-zinc-600 mt-1">Busque e confirme a presença dos convidados</p>
             </div>
 
             <div>
-                <input 
+                <input
                     type="text"
                     placeholder="Buscar por nome ou CPF"
                     value={busca}
                     onChange={e => setBusca(e.target.value)}
-                    className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-9 pr-4 py-3 text-white text-sm text-white"
+                    className="w-full border border-black rounded-xl pl-9 pr-4 py-3 text-black"
                 />
             </div>
 
@@ -60,24 +66,33 @@ export default function Recepcao() {
                     <p className="text-sm text-center py-8">Nenhum convidado encontrado</p>
                 ) : (
                     resultado.map(guest => (
-                        <div
-                            key={guest.id}
-                            className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex items-center justify-between"
-                        >
-                            <div>
-                                <p className="text-white">{guest.nome} {guest.sobrenome}</p>
-                                <p className="text-white">Mesa {guest.mesa} -- {guest.cpf}</p>
-                                
-                                <span className="text-white">{guest.status}</span>
-                            </div>
+                        <div key={guest.id}>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Confirmar Presença</CardTitle>
+                                    <CardDescription>{guest.nome} {guest.sobrenome}</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="flex items-center gap-3">
+                                        <Hash size={16} />
+                                        <span className="text-sm w-16">CPF</span>
+                                        <span className="font-medium">{guest.cpf}</span>
+                                    </div>
 
-                            <button
-                                onClick={() => confirmarPresença(guest)}
-                                className="bg-blue-600 flex items-center gap-3 rounded-lg text-sm py-2"
-                            >
-                                <CheckCircle size={16} />
-                                Confirmar
-                            </button>
+                                    <div className="flex items-center gap-3">
+                                        <RockingChair size={16} />
+                                        <span className="text-sm w-16">Mesa</span>
+                                        <span className="font-medium">{guest.mesa}</span>
+                                    </div>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button 
+                                        onClick={() => confirmarPresença(guest)}
+                                    >
+                                        Confirmar Presença
+                                    </Button>
+                                </CardFooter>
+                            </Card>
                         </div>
                     ))
                 )}
